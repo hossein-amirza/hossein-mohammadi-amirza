@@ -1,14 +1,11 @@
+
 /* ============================================================
-   جهان ناب — منطق اصلی
-   نسخه ۳.۰ | بازنویسی و ارتقایافته
+   جهان ناب — منطق اصلی اپلیکیشن
+   نسخه ۴.۰ — مدیریت کتابخانه آثار با IndexedDB
    ============================================================ */
 
 (() => {
   "use strict";
-
-  /* ------------------------------------------------------------
-     ابزارهای کمکی
-     ------------------------------------------------------------ */
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -16,10 +13,6 @@
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
-
-  /* ------------------------------------------------------------
-     عناصر
-     ------------------------------------------------------------ */
 
   const menuToggle = $("#menuToggle");
   const mainNav = $("#mainNav");
@@ -34,7 +27,7 @@
   let toastTimer = null;
 
   /* ------------------------------------------------------------
-     Toast
+     پیام‌های کوتاه
      ------------------------------------------------------------ */
 
   function showToast(message, duration = 2800) {
@@ -60,7 +53,10 @@
 
     mainNav.classList.toggle("open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "بستن منو" : "باز کردن منو");
+    menuToggle.setAttribute(
+      "aria-label",
+      open ? "بستن منو" : "باز کردن منو"
+    );
     menuToggle.textContent = open ? "×" : "☰";
   }
 
@@ -70,8 +66,7 @@
 
   if (menuToggle && mainNav) {
     menuToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.contains("open");
-      setMenuState(!isOpen);
+      setMenuState(!mainNav.classList.contains("open"));
     });
 
     $$("a", mainNav).forEach(link => {
@@ -111,7 +106,7 @@
         return true;
       }
     } catch {
-      /* ادامه به fallback */
+      // استفاده از روش جایگزین
     }
 
     try {
@@ -121,9 +116,9 @@
       textarea.style.cssText = "position:fixed;top:-9999px;opacity:0;";
       document.body.appendChild(textarea);
       textarea.select();
-      const ok = document.execCommand("copy");
+      const copied = document.execCommand("copy");
       textarea.remove();
-      return ok;
+      return copied;
     } catch {
       return false;
     }
@@ -141,31 +136,29 @@
       }
 
       const copied = await copyToClipboard(SHARE_DATA.url);
-      if (copied) {
-        showToast("پیوند جهان ناب کپی شد.");
-      } else {
-        showToast("برای اشتراک‌گذاری، نشانی صفحه را از مرورگر کپی کنید.");
-      }
+      showToast(
+        copied
+          ? "پیوند جهان ناب کپی شد."
+          : "نشانی صفحه را از مرورگر کپی کنید."
+      );
     });
   }
 
   /* ------------------------------------------------------------
-     PWA — نصب
+     نصب اپلیکیشن
      ------------------------------------------------------------ */
 
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     installPrompt = event;
 
-    if (installSection) {
-      installSection.hidden = false;
-    }
+    if (installSection) installSection.hidden = false;
   });
 
   if (installBtn) {
     installBtn.addEventListener("click", async () => {
       if (!installPrompt) {
-        showToast("برای نصب، از گزینه «افزودن به صفحه اصلی» مرورگر استفاده کنید.");
+        showToast("از گزینه افزودن به صفحه اصلی مرورگر استفاده کنید.");
         return;
       }
 
@@ -205,14 +198,17 @@
   }
 
   /* ------------------------------------------------------------
-     اسکرول‌اسپای — هایلایت لینک فعال منو
+     هایلایت بخش فعال منو
      ------------------------------------------------------------ */
 
   const navLinks = $$("#mainNav a[href^='#']:not(.header-cta)");
 
   if (navLinks.length && "IntersectionObserver" in window) {
     const linkById = new Map(
-      navLinks.map(link => [link.getAttribute("href").slice(1), link])
+      navLinks.map(link => [
+        link.getAttribute("href").slice(1),
+        link
+      ])
     );
 
     const sections = [...linkById.keys()]
@@ -221,24 +217,21 @@
 
     let activeLink = null;
 
-    const spyObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
+    const spyObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
 
-          const link = linkById.get(entry.target.id);
-          if (!link || link === activeLink) return;
+        const link = linkById.get(entry.target.id);
+        if (!link || link === activeLink) return;
 
-          if (activeLink) activeLink.classList.remove("active");
-          link.classList.add("active");
-          activeLink = link;
-        });
-      },
-      {
-        rootMargin: "-45% 0px -50% 0px",
-        threshold: 0
-      }
-    );
+        if (activeLink) activeLink.classList.remove("active");
+        link.classList.add("active");
+        activeLink = link;
+      });
+    }, {
+      rootMargin: "-45% 0px -50% 0px",
+      threshold: 0
+    });
 
     sections.forEach(section => spyObserver.observe(section));
   }
@@ -248,31 +241,376 @@
      ------------------------------------------------------------ */
 
   if (!prefersReducedMotion && "IntersectionObserver" in window) {
-    const revealTargets = $$(".section-block, .channel-card, .category-card");
+    const targets = $$(".section-block, .channel-card, .category-card");
 
-    revealTargets.forEach(el => {
-      el.style.opacity = "0";
-      el.style.transform = "translateY(18px)";
-      el.style.transition = "opacity .5s ease, transform .5s ease";
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+
+    targets.forEach(el => {
+      el.classList.add("reveal-ready");
+      revealObserver.observe(el);
     });
-
-    const revealObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.style.opacity = "1";
-          entry.target.style.transform = "translateY(0)";
-          revealObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12 }
-    );
-
-    revealTargets.forEach(el => revealObserver.observe(el));
   }
 
   /* ------------------------------------------------------------
-     دکمه بازگشت به بالا
+     کتابخانه آثار — پایگاه داده محلی
+     ------------------------------------------------------------ */
+
+  const DB_NAME = "JahanNabLibrary";
+  const DB_VERSION = 1;
+  const STORE_NAME = "works";
+
+  const workForm = $("#workForm");
+  const workList = $("#workList");
+  const workSearch = $("#workSearch");
+  const workTitle = $("#workTitle");
+  const workCategory = $("#workCategory");
+  const workDescription = $("#workDescription");
+  const workFile = $("#workFile");
+  const workStatus = $("#workStatus");
+
+  let database = null;
+  let allWorks = [];
+
+  function openDatabase() {
+    return new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) {
+        reject(new Error("مرورگر از IndexedDB پشتیبانی نمی‌کند."));
+        return;
+      }
+
+      const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+      request.onupgradeneeded = event => {
+        const db = event.target.result;
+
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          const store = db.createObjectStore(STORE_NAME, {
+            keyPath: "id"
+          });
+
+          store.createIndex("createdAt", "createdAt", {
+            unique: false
+          });
+        }
+      };
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  function databaseRequest(mode, action) {
+    return new Promise((resolve, reject) => {
+      if (!database) {
+        reject(new Error("پایگاه داده آماده نیست."));
+        return;
+      }
+
+      const transaction = database.transaction(STORE_NAME, mode);
+      const store = transaction.objectStore(STORE_NAME);
+      const request = action(store);
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  function getAllWorks() {
+    return databaseRequest("readonly", store => store.getAll());
+  }
+
+  function saveWork(work) {
+    return databaseRequest("readwrite", store => store.put(work));
+  }
+
+  function removeWork(id) {
+    return databaseRequest("readwrite", store => store.delete(id));
+  }
+
+  function makeId() {
+    if (window.crypto && crypto.randomUUID) {
+      return crypto.randomUUID();
+    }
+
+    return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  }
+
+  function formatDate(timestamp) {
+    try {
+      return new Intl.DateTimeFormat("fa-IR", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      }).format(new Date(timestamp));
+    } catch {
+      return new Date(timestamp).toLocaleDateString();
+    }
+  }
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+
+    return element;
+  }
+
+  /* ------------------------------------------------------------
+     نمایش آثار
+     ------------------------------------------------------------ */
+
+  function renderWorks(query = "") {
+    if (!workList) return;
+
+    workList.replaceChildren();
+
+    const normalizedQuery = query.trim().toLocaleLowerCase("fa");
+
+    const filteredWorks = allWorks.filter(work => {
+      const searchableText = [
+        work.title,
+        work.category,
+        work.description,
+        work.status
+      ].join(" ").toLocaleLowerCase("fa");
+
+      return searchableText.includes(normalizedQuery);
+    });
+
+    if (!filteredWorks.length) {
+      const message = allWorks.length
+        ? "اثری با این مشخصات پیدا نشد."
+        : "هنوز اثری ثبت نشده است.";
+
+      workList.append(
+        createElement("p", "empty-library", message)
+      );
+      return;
+    }
+
+    filteredWorks.sort((a, b) => b.createdAt - a.createdAt);
+
+    filteredWorks.forEach(work => {
+      const card = createElement("article", "work-card");
+      const content = createElement("div", "work-card-content");
+      const title = createElement("h4", "work-card-title", work.title);
+      const category = createElement(
+        "span",
+        "work-card-category",
+        work.category
+      );
+      const description = createElement(
+        "p",
+        "work-card-description",
+        work.description || "توضیحی برای این اثر ثبت نشده است."
+      );
+      const meta = createElement(
+        "small",
+        "work-card-date",
+        `تاریخ ثبت: ${formatDate(work.createdAt)}`
+      );
+
+      const statusLabel = createElement(
+        "span",
+        `work-status status-${work.status === "منتشرشده" ? "published" :
+          work.status === "آماده انتشار" ? "ready" : "draft"}`,
+        work.status
+      );
+
+      content.append(title, category, description, meta, statusLabel);
+
+      const actions = createElement("div", "work-card-actions");
+
+      const statusSelect = document.createElement("select");
+      statusSelect.className = "work-status-select";
+      statusSelect.setAttribute("aria-label", `تغییر وضعیت ${work.title}`);
+
+      [
+        "پیش‌نویس",
+        "آماده انتشار",
+        "منتشرشده"
+      ].forEach(status => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        option.selected = status === work.status;
+        statusSelect.append(option);
+      });
+
+      statusSelect.addEventListener("change", async () => {
+        try {
+          work.status = statusSelect.value;
+          await saveWork(work);
+          await refreshWorks();
+          showToast("وضعیت اثر تغییر کرد.");
+        } catch (error) {
+          console.error(error);
+          showToast("تغییر وضعیت انجام نشد.");
+        }
+      });
+
+      actions.append(statusSelect);
+
+      if (work.fileBlob && work.fileName) {
+        const downloadButton = createElement(
+          "button",
+          "work-download-btn",
+          "دریافت فایل"
+        );
+
+        downloadButton.type = "button";
+
+        downloadButton.addEventListener("click", () => {
+          const url = URL.createObjectURL(work.fileBlob);
+          const link = document.createElement("a");
+
+          link.href = url;
+          link.download = work.fileName;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        actions.append(downloadButton);
+      }
+
+      const deleteButton = createElement(
+        "button",
+        "work-delete-btn",
+        "حذف اثر"
+      );
+
+      deleteButton.type = "button";
+
+      deleteButton.addEventListener("click", async () => {
+        const confirmed = window.confirm(
+          `آیا از حذف «${work.title}» مطمئن هستی؟`
+        );
+
+        if (!confirmed) return;
+
+        try {
+          await removeWork(work.id);
+          await refreshWorks();
+          showToast("اثر از کتابخانه حذف شد.");
+        } catch (error) {
+          console.error(error);
+          showToast("حذف اثر انجام نشد.");
+        }
+      });
+
+      actions.append(deleteButton);
+      card.append(content, actions);
+      workList.append(card);
+    });
+  }
+
+  async function refreshWorks() {
+    allWorks = await getAllWorks();
+    renderWorks(workSearch ? workSearch.value : "");
+  }
+
+  /* ------------------------------------------------------------
+     ثبت اثر جدید
+     ------------------------------------------------------------ */
+
+  if (workForm) {
+    workForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      if (!database) {
+        showToast("پایگاه داده هنوز آماده نیست.");
+        return;
+      }
+
+      const title = workTitle.value.trim();
+      const category = workCategory.value;
+      const description = workDescription.value.trim();
+      const status = workStatus.value;
+      const selectedFile = workFile.files[0] || null;
+
+      if (!title || !category) {
+        showToast("عنوان و دسته‌بندی اثر را وارد کن.");
+        return;
+      }
+
+      if (selectedFile && selectedFile.size > 15 * 1024 * 1024) {
+        showToast("حجم فایل نباید بیشتر از ۱۵ مگابایت باشد.");
+        return;
+      }
+
+      const work = {
+        id: makeId(),
+        title,
+        category,
+        description,
+        status,
+        fileName: selectedFile ? selectedFile.name : "",
+        fileType: selectedFile ? selectedFile.type : "",
+        fileBlob: selectedFile,
+        createdAt: Date.now()
+      };
+
+      const submitButton = $('button[type="submit"]', workForm);
+      if (submitButton) submitButton.disabled = true;
+
+      try {
+        await saveWork(work);
+        await refreshWorks();
+        workForm.reset();
+        showToast("اثر با موفقیت در کتابخانه ثبت شد.");
+      } catch (error) {
+        console.error("Saving work failed:", error);
+        showToast("ذخیره انجام نشد؛ ممکن است فضای ذخیره‌سازی کافی نباشد.");
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
+    });
+  }
+
+  if (workSearch) {
+    workSearch.addEventListener("input", () => {
+      renderWorks(workSearch.value);
+    });
+  }
+
+  /* ------------------------------------------------------------
+     راه‌اندازی کتابخانه
+     ------------------------------------------------------------ */
+
+  async function initializeLibrary() {
+    if (!workForm || !workList) return;
+
+    try {
+      database = await openDatabase();
+      await refreshWorks();
+    } catch (error) {
+      console.error("Library initialization failed:", error);
+      workList.replaceChildren(
+        createElement(
+          "p",
+          "empty-library",
+          "ذخیره‌سازی در این مرورگر در دسترس نیست. لطفاً از مرورگر به‌روز استفاده کن."
+        )
+      );
+      showToast("راه‌اندازی کتابخانه با مشکل روبه‌رو شد.");
+    }
+  }
+
+  initializeLibrary();
+
+  /* ------------------------------------------------------------
+     بازگشت به بالای صفحه
      ------------------------------------------------------------ */
 
   if (backToTop) {
@@ -280,7 +618,10 @@
       backToTop.hidden = window.scrollY < 400;
     };
 
-    window.addEventListener("scroll", toggleBackToTop, { passive: true });
+    window.addEventListener("scroll", toggleBackToTop, {
+      passive: true
+    });
+
     toggleBackToTop();
 
     backToTop.addEventListener("click", () => {
@@ -292,10 +633,11 @@
   }
 
   /* ------------------------------------------------------------
-     سال جاری در فوتر
+     سال جاری
      ------------------------------------------------------------ */
 
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
+
 })();
