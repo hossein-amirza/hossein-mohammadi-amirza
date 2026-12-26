@@ -1,0 +1,24 @@
+
+{
+  "id": "./",
+  "name": "جهان ناب",
+  "short_name": "جهان ناب",
+  "description": "خانه آثار ادبی، داستان، شعر، تاریخ، فرهنگ و اندیشه",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101014",
+  "theme_color": "#101014",
+  "categories": ["books", "education", "entertainment"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
