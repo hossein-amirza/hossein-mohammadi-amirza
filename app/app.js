@@ -641,3 +641,230 @@
   }
 
 })();
+/* =========================================
+   JAHAN NAB - WORK LIBRARY
+   Local storage with IndexedDB
+========================================= */
+
+(() => {
+  "use strict";
+
+  const form = document.getElementById("workForm");
+  const list = document.getElementById("workList");
+  const search = document.getElementById("workSearch");
+
+  if (!form || !list) return;
+
+  const DB_NAME = "JahanNabLibrary";
+  const STORE_NAME = "works";
+  let db;
+
+  function openDatabase() {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, 1);
+
+      request.onupgradeneeded = () => {
+        const database = request.result;
+
+        if (!database.objectStoreNames.contains(STORE_NAME)) {
+          database.createObjectStore(STORE_NAME, {
+            keyPath: "id",
+            autoIncrement: true
+          });
+        }
+      };
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  function showMessage(message) {
+    const toast = document.getElementById("toast");
+
+    if (toast) {
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    } else {
+      alert(message);
+    }
+  }
+
+  function getAllWorks() {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, "readonly");
+      const request = transaction.objectStore(STORE_NAME).getAll();
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  function saveWork(work) {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, "readwrite");
+      const request = transaction.objectStore(STORE_NAME).add(work);
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  function deleteWork(id) {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, "readwrite");
+      const request = transaction.objectStore(STORE_NAME).delete(id);
+
+      request.onsuccess = () => resolve();
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+
+    return element;
+  }
+
+  async function renderWorks() {
+    const works = await getAllWorks();
+    const keyword = (search?.value || "").trim().toLowerCase();
+
+    list.replaceChildren();
+
+    const filtered = works.filter(work => {
+      const searchable = [
+        work.title,
+        work.category,
+        work.description,
+        work.status
+      ].join(" ").toLowerCase();
+
+      return searchable.includes(keyword);
+    });
+
+    if (!filtered.length) {
+      list.appendChild(
+        createElement(
+          "p",
+          "empty-library",
+          works.length
+            ? "اثری با این عبارت پیدا نشد."
+            : "هنوز اثری در کتابخانه ثبت نشده است."
+        )
+      );
+      return;
+    }
+
+    filtered.sort((a, b) => b.createdAt - a.createdAt);
+
+    filtered.forEach(work => {
+      const card = createElement("article", "work-item");
+      const heading = createElement("h3", "work-item-title", work.title);
+      const category = createElement("p", "work-item-category", "دسته: " + work.category);
+      const status = createElement("p", "work-item-status", "وضعیت: " + work.status);
+      const description = createElement("p", "work-item-description", work.description || "بدون توضیحات");
+
+      card.append(heading, category, status, description);
+
+      if (work.file) {
+        const download = createElement("a", "work-download", "دریافت فایل اثر");
+        const fileUrl = URL.createObjectURL(work.file);
+
+        download.href = fileUrl;
+        download.download = work.fileName || "work-file";
+        download.addEventListener("click", () => {
+          setTimeout(() => URL.revokeObjectURL(fileUrl), 60000);
+        });
+
+        card.appendChild(download);
+      }
+
+      const removeButton = createElement("button", "work-delete", "حذف اثر");
+      removeButton.type = "button";
+
+      removeButton.addEventListener("click", async () => {
+        if (!confirm("آیا از حذف این اثر مطمئن هستی؟")) return;
+
+        try {
+          await deleteWork(work.id);
+          await renderWorks();
+          showMessage("اثر از کتابخانه این مرورگر حذف شد.");
+        } catch {
+          showMessage("حذف اثر انجام نشد.");
+        }
+      });
+
+      card.appendChild(removeButton);
+      list.appendChild(card);
+    });
+  }
+
+  async function initialize() {
+    try {
+      db = await openDatabase();
+      await renderWorks();
+    } catch (error) {
+      console.error("Jahan Nab database error:", error);
+      showMessage("ذخیره‌سازی کتابخانه در این مرورگر فعال نشد.");
+    }
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!db) {
+      showMessage("پایگاه داده هنوز آماده نیست.");
+      return;
+    }
+
+    const title = document.getElementById("workTitle")?.value.trim();
+    const category = document.getElementById("workCategory")?.value;
+    const description = document.getElementById("workDescription")?.value.trim();
+    const fileInput = document.getElementById("workFile");
+    const status = document.getElementById("workStatus")?.value;
+    const file = fileInput?.files?.[0];
+
+    if (!title || !category || !status) {
+      showMessage("لطفاً عنوان، دسته‌بندی و وضعیت اثر را وارد کن.");
+      return;
+    }
+
+    if (file && file.size > 20 * 1024 * 1024) {
+      showMessage("حجم فایل نباید بیشتر از ۲۰ مگابایت باشد.");
+      return;
+    }
+
+    const work = {
+      title,
+      category,
+      description,
+      status,
+      file: file || null,
+      fileName: file?.name || "",
+      createdAt: Date.now()
+    };
+
+    try {
+      await saveWork(work);
+      form.reset();
+      await renderWorks();
+      showMessage("اثر با موفقیت در کتابخانه این مرورگر ثبت شد.");
+    } catch (error) {
+      console.error("Save error:", error);
+      showMessage("ذخیره اثر انجام نشد. فضای ذخیره‌سازی را بررسی کن.");
+    }
+  });
+
+  search?.addEventListener("input", renderWorks);
+
+  initialize();
+})();
+
