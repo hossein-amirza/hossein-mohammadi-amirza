@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101014">
+  <meta name="theme-color" content="#17100D">
   <meta name="description" content="جهان ناب؛ خانه آثار ادبی، داستان، شعر، تاریخ، فرهنگ و اندیشه حسین محمدی آمیرزا.">
   <meta property="og:title" content="جهان ناب | دنیای آثار و اندیشه">
   <meta property="og:description" content="فراتر از واژه‌ها، به ژرفای اندیشه.">
@@ -12,6 +12,7 @@
   <meta property="og:locale" content="fa_IR">
   <meta name="twitter:card" content="summary">
   <title>جهان ناب | خانه آثار و اندیشه</title>
+
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -44,7 +45,10 @@
   <main>
     <section class="hero section-shell" id="home">
       <div class="hero-content">
-        <span class="eyebrow"><span class="eyebrow-star">✦</span> خانه ادبیات، فرهنگ و اندیشه</span>
+        <span class="eyebrow">
+          <span class="eyebrow-star">✦</span>
+          خانه ادبیات، فرهنگ و اندیشه
+        </span>
 
         <h1>
           به جهان<br>
@@ -111,7 +115,8 @@
           <span class="card-kicker">همراهی در ایران</span>
           <h3>ایتا</h3>
           <p>به جمع خوانندگان و همراهان جهان ناب در ایتا بپیوندید.</p>
-          <a class="channel-btn" href="https://eitaa.com/joinchat/3108046720C2d8cca8e03"
+          <a class="channel-btn"
+             href="https://eitaa.com/joinchat/3108046720C2d8cca8e03"
              target="_blank" rel="noopener noreferrer">ورود به کانال <span>←</span></a>
         </article>
 
@@ -130,7 +135,9 @@
           <h3>این جهان را با دوستانتان قسمت کنید</h3>
           <p>اگر به ادبیات، تاریخ و فرهنگ علاقه‌مندید، جهان ناب را معرفی کنید.</p>
         </div>
-        <button id="shareBtn" class="share-btn" type="button">اشتراک‌گذاری <span>↗</span></button>
+        <button id="shareBtn" class="share-btn" type="button">
+          اشتراک‌گذاری <span>↗</span>
+        </button>
       </div>
     </section>
 
@@ -169,6 +176,76 @@
           <p>آثار نمایشی و روایت‌های تصویری</p>
           <span class="category-status">در حال تکمیل</span>
         </article>
+      </div>
+
+      <!-- مدیریت آثار -->
+      <div class="library-manager">
+        <div class="manager-heading">
+          <span class="eyebrow">بخش مدیریت آثار</span>
+          <h3>گنجینه شخصی من</h3>
+          <p>آثار خود را ثبت، دسته‌بندی و برای انتشار آماده کن.</p>
+        </div>
+
+        <form id="workForm" class="work-form">
+          <div class="form-group">
+            <label for="workTitle">عنوان اثر</label>
+            <input id="workTitle" name="title" type="text"
+              placeholder="عنوان کتاب، داستان یا پژوهش" required>
+          </div>
+
+          <div class="form-group">
+            <label for="workCategory">دسته‌بندی</label>
+            <select id="workCategory" name="category" required>
+              <option value="">انتخاب دسته</option>
+              <option value="کتاب و رمان">کتاب و رمان</option>
+              <option value="داستان و شعر">داستان و شعر</option>
+              <option value="پژوهش تاریخی">پژوهش تاریخی</option>
+              <option value="فیلمنامه و نمایش">فیلمنامه و نمایش</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="workDescription">توضیحات اثر</label>
+            <textarea id="workDescription" name="description"
+              rows="4" placeholder="توضیح کوتاهی درباره اثر بنویس..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="workFile">انتخاب فایل اثر</label>
+            <input id="workFile" name="file" type="file"
+              accept=".pdf,.doc,.docx,.txt">
+            <small>فرمت‌های مجاز: PDF، Word و TXT</small>
+          </div>
+
+          <div class="form-group">
+            <label for="workStatus">وضعیت اثر</label>
+            <select id="workStatus" name="status">
+              <option value="پیش‌نویس">پیش‌نویس</option>
+              <option value="آماده انتشار">آماده انتشار</option>
+              <option value="منتشرشده">منتشرشده</option>
+            </select>
+          </div>
+
+          <button class="primary-btn" type="submit">ثبت اثر در کتابخانه</button>
+        </form>
+
+        <div class="manager-library">
+          <div class="manager-list-heading">
+            <h3>آثار ثبت‌شده</h3>
+            <input id="workSearch" type="search"
+              placeholder="جست‌وجو در آثار..."
+              aria-label="جست‌وجوی آثار">
+          </div>
+
+          <div id="workList" class="work-list" aria-live="polite">
+            <p class="empty-library">هنوز اثری ثبت نشده است.</p>
+          </div>
+        </div>
+
+        <p class="manager-notice">
+          این نسخه هنوز آزمایشی است. اطلاعات در مرورگر همین دستگاه نگهداری
+          خواهد شد و بخش مدیریت هنوز رمز عبور یا همگام‌سازی آنلاین ندارد.
+        </p>
       </div>
     </section>
 
@@ -217,7 +294,10 @@
   </main>
 
   <footer class="footer">
-    <a class="brand footer-brand" href="#home"><span class="brand-symbol">✦</span><span>جهان ناب</span></a>
+    <a class="brand footer-brand" href="#home">
+      <span class="brand-symbol">✦</span>
+      <span>جهان ناب</span>
+    </a>
     <p>فراتر از واژه‌ها، به ژرفای اندیشه.</p>
     <div class="footer-links">
       <a href="#channels">کانال‌ها</a>
