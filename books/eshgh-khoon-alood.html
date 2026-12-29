@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>عشق خون‌آلود | حسین محمدی</title>
+  <meta name="description" content="معرفی کتاب عشق خون‌آلود، اثری از حسین محمدی؛ روایتی از عشق، جنگ، اسارت و بخشش.">
+  <meta name="author" content="حسین محمدی">
+  <meta name="theme-color" content="#1a1208">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --gold: #b8923f;
+      --gold-light: #f5e6c8;
+      --brown: #4a3822;
+      --cream: #f5efe0;
+      --dark: #16110a;
+      --blue: #0d1a2b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Vazirmatn", sans-serif;
+      color: var(--brown);
+      background: var(--cream);
+      line-height: 2;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(180deg, #16110a, #0c0905);
+      border-bottom: 1px solid rgba(184,146,63,.3);
+      box-shadow: 0 4px 30px rgba(0,0,0,.3);
+    }
+
+    .topbar-inner {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: "Amiri", serif;
+      color: #d4b978;
+      font-size: 1.4rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: #d9cdb3;
+      padding: 8px 13px;
+      font-size: .85rem;
+      border-radius: 30px;
+      transition: .3s;
+    }
+
+    .nav a:hover {
+      color: #f5e6c8;
+      background: rgba(184,146,63,.15);
+    }
+
+    .hero {
+      padding: 85px 0;
+      color: #fffaf0;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(255,210,130,.18), transparent 55%),
+        linear-gradient(145deg, #b8923f, #8a6428 50%, #3a2811);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 18px;
+      border: 1px solid rgba(255,250,240,.45);
+      border-radius: 30px;
+      background: rgba(20,12,4,.2);
+      font-size: .82rem;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-family: "Amiri", serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.3;
+      color: #fffaf0;
+      text-shadow: 0 4px 25px rgba(0,0,0,.3);
+    }
+
+    .subtitle {
+      font-family: "Amiri", serif;
+      font-size: 1.6rem;
+      color: #f5e6c8;
+      margin: 8px 0 22px;
+    }
+
+    .hero-description {
+      max-width: 650px;
+      color: rgba(255,250,240,.92);
+      font-size: 1.02rem;
+      line-height: 2.3;
+    }
+
+    .author {
+      margin-top: 25px;
+      color: #f5e6c8;
+      font-weight: 600;
+    }
+
+    .tags {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .tag {
+      border: 1px solid rgba(255,250,240,.4);
+      border-radius: 30px;
+      padding: 5px 13px;
+      font-size: .78rem;
+      color: #fffaf0;
+      background: rgba(20,12,4,.2);
+    }
+
+    .cover-area {
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .cover-glow {
+      position: absolute;
+      width: 350px;
+      height: 450px;
+      background: rgba(255,220,150,.25);
+      filter: blur(65px);
+      border-radius: 50%;
+    }
+
+    .cover-frame {
+      position: relative;
+      width: min(350px, 85%);
+      padding: 13px;
+      background: linear-gradient(145deg, #f5e6c8, #b8923f, #6b4d1e);
+      border-radius: 5px;
+      box-shadow: 0 35px 80px rgba(0,0,0,.55);
+      transform: rotate(1deg);
+      transition: .5s;
+    }
+
+    .cover-frame:hover {
+      transform: rotate(0) translateY(-10px);
+    }
+
+    .cover-inner {
+      padding: 6px;
+      background: #1a1208;
+      border: 1px solid rgba(245,230,200,.5);
+    }
+
+    .cover-inner img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .cover-caption {
+      text-align: center;
+      color: #f5e6c8;
+      font-family: "Amiri", serif;
+      margin-top: 14px;
+      font-size: .9rem;
+    }
+
+    .quick-nav {
+      padding: 30px 15px;
+      background: linear-gradient(180deg, #4a3413, #a67c34);
+    }
+
+    .quick-inner {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-inner a {
+      color: #fffaf0;
+      padding: 8px 17px;
+      border: 1px solid rgba(255,250,240,.25);
+      border-radius: 30px;
+      font-size: .85rem;
+      transition: .3s;
+    }
+
+    .quick-inner a:hover {
+      background: rgba(255,250,240,.15);
+    }
+
+    section { scroll-margin-top: 95px; }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-kicker {
+      color: #9a7730;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: "Amiri", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #2e2214;
+      line-height: 1.5;
+    }
+
+    .section-line {
+      width: 90px;
+      height: 2px;
+      margin: 18px auto 0;
+      background: linear-gradient(90deg, transparent, #b8923f, transparent);
+    }
+
+    .about-section {
+      background: linear-gradient(180deg, #f5efe0, #faf6ee);
+    }
+
+    .intro-card {
+      max-width: 950px;
+      margin: auto;
+      padding: 45px 50px;
+      border: 1px solid rgba(184,146,63,.25);
+      border-radius: 22px;
+      background: rgba(255,255,255,.55);
+      box-shadow: 0 20px 55px rgba(100,75,35,.1);
+    }
+
+    .intro-card p {
+      text-align: justify;
+      color: #4a3822;
+      font-size: 1.02rem;
+      line-height: 2.5;
+      margin-bottom: 20px;
+    }
+
+    .intro-card p:last-child { margin-bottom: 0; }
+
+    .story-section {
+      color: #e8dcc4;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(63,90,125,.25), transparent 60%),
+        linear-gradient(160deg, #16273f, #07101c);
+    }
+
+    .story-section .section-kicker { color: #c9a961; }
+    .story-section .section-title { color: #f5e6c8; }
+    .story-section .section-line {
+      background: linear-gradient(90deg, transparent, #c9a961, transparent);
+    }
+
+    .story-card {
+      max-width: 960px;
+      margin: auto;
+      padding: 45px 50px;
+      border: 1px solid rgba(212,185,120,.2);
+      border-radius: 24px;
+      background: rgba(10,20,35,.55);
+      box-shadow: 0 25px 65px rgba(0,0,0,.3);
+    }
+
+    .story-card p {
+      color: rgba(228,215,187,.94);
+      text-align: justify;
+      font-size: 1rem;
+      line-height: 2.55;
+      margin-bottom: 22px;
+    }
+
+    .story-card p:last-child { margin-bottom: 0; }
+
+    .spoiler-warning {
+      padding: 14px 20px;
+      margin-bottom: 30px;
+      border-right: 4px solid #c9a961;
+      background: rgba(184,146,63,.12);
+      color: #f5e6c8;
+      border-radius: 8px;
+      font-size: .9rem;
+    }
+
+    .characters-section {
+      background: linear-gradient(180deg, #ece3d0, #f5efe0);
+    }
+
+    .characters-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+    }
+
+    .character-card {
+      padding: 25px 15px;
+      text-align: center;
+      border: 1px solid rgba(184,146,63,.2);
+      border-radius: 17px;
+      background: rgba(255,255,255,.6);
+      box-shadow: 0 10px 25px rgba(80,60,30,.06);
+      transition: .3s;
+    }
+
+    .character-card:hover {
+      transform: translateY(-6px);
+      border-color: #b8923f;
+    }
+
+    .character-card h3 {
+      font-family: "Amiri", serif;
+      color: #6b5233;
+      font-size: 1.35rem;
+    }
+
+    .themes-section {
+      background: linear-gradient(180deg, #1e160c, #0c0905);
+    }
+
+    .themes-section .section-kicker { color: #c9a961; }
+    .themes-section .section-title { color: #f5e6c8; }
+
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .theme-card {
+      padding: 25px 18px;
+      text-align: center;
+      border: 1px solid rgba(184,146,63,.25);
+      border-radius: 17px;
+      background: rgba(245,230,200,.04);
+      color: #f5e6c8;
+      transition: .3s;
+    }
+
+    .theme-card:hover {
+      transform: translateY(-5px);
+      background: rgba(184,146,63,.12);
+      border-color: #b8923f;
+    }
+
+    .theme-card span {
+      display: block;
+      color: #c9a961;
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .quote-section {
+      padding: 100px 0;
+      text-align: center;
+      color: #fffaf0;
+      background: linear-gradient(145deg, #d68a3c, #8a4a18, #3a1c08);
+    }
+
+    .quote-section blockquote {
+      max-width: 850px;
+      margin: auto;
+      font-family: "Amiri", serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      line-height: 2.1;
+    }
+
+    .details-section {
+      background: #faf6ee;
+    }
+
+    .details-card {
+      max-width: 850px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 1px solid rgba(184,146,63,.3);
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255,255,255,.7);
+    }
+
+    .detail-item {
+      padding: 25px 30px;
+      border-bottom: 1px solid rgba(184,146,63,.15);
+    }
+
+    .detail-item:nth-child(odd) {
+      border-left: 1px solid rgba(184,146,63,.15);
+    }
+
+    .detail-label {
+      color: #9a7730;
+      font-size: .8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .detail-value {
+      color: #2e2214;
+      font-family: "Amiri", serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .reading-section {
+      color: #e8dcc4;
+      text-align: center;
+      background: linear-gradient(160deg, #16273f, #07101c);
+    }
+
+    .reading-section .section-title { color: #f5e6c8; }
+    .reading-section .section-kicker { color: #c9a961; }
+
+    .reading-text {
+      max-width: 750px;
+      margin: 0 auto 30px;
+      color: #e8dcc4;
+      line-height: 2.3;
+    }
+
+    .reading-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .reading-button {
+      display: inline-block;
+      padding: 13px 28px;
+      border: 1px solid #c9a961;
+      border-radius: 40px;
+      color: #f5e6c8;
+      background: rgba(184,146,63,.12);
+      transition: .3s;
+    }
+
+    .reading-button:hover {
+      background: rgba(184,146,63,.3);
+      transform: translateY(-3px);
+    }
+
+    .author-note {
+      text-align: center;
+      padding: 75px 0;
+      color: #e8dcc4;
+      background: #07101c;
+    }
+
+    .author-note p {
+      max-width: 780px;
+      margin: auto;
+      line-height: 2.4;
+    }
+
+    .author-name {
+      display: block;
+      margin-top: 20px;
+      color: #d4b978;
+      font-family: "Amiri", serif;
+      font-size: 1.5rem;
+    }
+
+    .back-area {
+      padding: 45px 0;
+      text-align: center;
+      background: #16110a;
+    }
+
+    .back-button {
+      display: inline-block;
+      padding: 12px 27px;
+      border: 1px solid #b8923f;
+      border-radius: 35px;
+      color: #d4b978;
+      transition: .3s;
+    }
+
+    .back-button:hover {
+      color: #fff;
+      background: rgba(184,146,63,.2);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      padding: 30px 0;
+      text-align: center;
+      color: #a89878;
+      background: #0c0905;
+      border-top: 1px solid rgba(184,146,63,.2);
+      font-size: .8rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 25px; }
+      .hero-content { text-align: center; }
+      .hero-description { margin: auto; }
+      .tags { justify-content: center; }
+      .author { text-align: center; }
+      .characters-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 650px) {
+      .container { width: calc(100% - 30px); }
+      .topbar-inner { min-height: 65px; }
+      .brand { font-size: 1.1rem; }
+      .nav { display: none; }
+      .hero { padding: 55px 0; }
+      .cover-area { min-height: 420px; }
+      .cover-frame { width: min(290px, 82%); }
+      .section { padding: 65px 0; }
+      .intro-card, .story-card { padding: 28px 22px; }
+      .characters-grid { grid-template-columns: repeat(2, 1fr); }
+      .themes-grid { grid-template-columns: repeat(2, 1fr); }
+      .details-card { grid-template-columns: 1fr; }
+      .detail-item:nth-child(odd) { border-left: none; }
+      .detail-item { padding: 20px 24px; }
+      .quick-inner { gap: 7px; }
+      .quick-inner a { font-size: .75rem; padding: 7px 12px; }
+    }
+
+    @media (max-width: 400px) {
+      .characters-grid, .themes-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">حسین محمدی آمیرزا</a>
+      <nav class="nav">
+        <a href="../index.html">خانه</a>
+        <a href="../index.html#books">کتاب‌ها</a>
+        <a href="../index.html#about">درباره نویسنده</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+          <span class="eyebrow">معرفی یک اثر داستانی</span>
+
+          <h1>عشق خون‌آلود</h1>
+          <div class="subtitle">روایتی از عشق، جنگ و بازگشت</div>
+
+          <p class="hero-description">
+            داستان عشقی که در سایه دشمنی دیرینه دو خانواده شکل گرفته؛
+            عشقی که جنگ، اسارت و سال‌های دوری آن را به آزمونی دشوار می‌کشاند.
+          </p>
+
+          <div class="author">نویسنده: حسین محمدی</div>
+
+          <div class="tags">
+            <span class="tag">درام عاشقانه</span>
+            <span class="tag">اجتماعی</span>
+            <span class="tag">دفاع مقدس</span>
+          </div>
+        </div>
+
+        <div class="cover-area">
+          <div class="cover-glow"></div>
+          <div class="cover-frame">
+            <div class="cover-inner">
+              <img
+                src="../covers/عشق%20خون%20آلود.jpg"
+                alt="جلد کتاب عشق خون‌آلود نوشته حسین محمدی"
+              >
+            </div>
+            <div class="cover-caption">اثر داستانی از حسین محمدی</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="quick-nav">
+      <nav class="quick-inner">
+        <a href="#about">درباره کتاب</a>
+        <a href="#story">خلاصه داستان</a>
+        <a href="#characters">شخصیت‌ها</a>
+        <a href="#themes">درونمایه‌ها</a>
+        <a href="#details">مشخصات اثر</a>
+        <a href="#reading">مطالعه قسمت‌ها</a>
+      </nav>
+    </div>
+
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">درباره اثر</div>
+          <h2 class="section-title">عشق در میان زخم‌های روزگار</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="intro-card">
+          <p>
+            «عشق خون‌آلود» داستانی در ژانر درام عاشقانه و اجتماعی با زمینه
+            دفاع مقدس است؛ روایتی درباره عشق، کینه‌های به‌جامانده از گذشته،
+            رنج دوری و دشواری دوباره ساختن زندگی.
+          </p>
+
+          <p>
+            در مرکز این داستان، علی و پری قرار دارند؛ دو انسانی که عشق
+            دوران کودکی‌شان در سایه دشمنی دیرینه دو خانواده قرار گرفته است.
+            سرنوشت علی با جنگ گره می‌خورد و سال‌هایی از زندگی او در میدان
+            نبرد، مجروحیت و اسارت می‌گذرد.
+          </p>
+
+          <p>
+            این اثر در کنار روایت یک رابطه عاشقانه، به دوستی، فداکاری،
+            وفاداری، زخم‌های جنگ و امکان عبور از کینه‌های قدیمی می‌پردازد.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="story">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">روایت داستان</div>
+          <h2 class="section-title">خلاصه داستان عشق خون‌آلود</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="story-card">
+
+          <p>
+            علی و پری از دوران کودکی به یکدیگر علاقه‌مندند؛ اما دشمنی
+            دیرینه میان دو خانواده، راه رسیدن آن‌ها به یکدیگر را دشوار
+            کرده است. این کینه قدیمی، زندگی و سرنوشت اعضای دو خانواده
+            را تحت تأثیر قرار داده و عشق آن دو را در هاله‌ای از جدایی
+            و ناامیدی فرو برده است.
+          </p>
+
+          <p>
+            با آغاز جنگ، مسیر زندگی علی تغییر می‌کند. او در منطقه
+            سرپل‌ذهاب و در مأموریت‌های مرتبط با مخابرات حضور پیدا می‌کند.
+            در این مسیر با حمید آشنا می‌شود و میان آن دو دوستی عمیقی
+            شکل می‌گیرد؛ دوستی‌ای که در شرایط دشوار جنگ معنای واقعی
+            خود را نشان می‌دهد.
+          </p>
+
+          <p>
+            در یکی از موقعیت‌های سرنوشت‌ساز، علی برای نجات حمید
+            فداکاری می‌کند و در جریان این اتفاق مجروح می‌شود.
+            سرنوشت او را به اسارت می‌کشاند و سال‌های طولانی دوری
+            از وطن و عزیزانش آغاز می‌شود.
+          </p>
+
+          <p>
+            سال‌ها می‌گذرند تا سرانجام علی به وطن بازمی‌گردد.
+            بازگشت او فقط بازگشت یک اسیر جنگی نیست؛ او باید با
+            خاطرات تلخ، زخم‌های جنگ و گذشته‌ای روبه‌رو شود که
+            هنوز سایه سنگین خود را بر زندگی دو خانواده حفظ کرده است.
+          </p>
+
+          <p>
+            علی در مسیر دوباره یافتن عشق خود درمی‌یابد که رسیدن
+            به پری تنها با عبور از فاصله سال‌ها و رنج‌های جنگ
+            ممکن نیست؛ بلکه باید با کینه‌ای قدیمی نیز روبه‌رو شود.
+            راهی که بخشش، گذشت و کنار گذاشتن دشمنی‌های گذشته
+            را می‌طلبد.
+          </p>
+
+          <p>
+            سرانجام داستان علی و پری به نقطه‌ای می‌رسد که عشق،
+            پس از سال‌ها رنج و جدایی، فرصتی دوباره برای زندگی
+            پیدا می‌کند و آن دو به یکدیگر می‌رسند.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section characters-section" id="characters">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">چهره‌های داستان</div>
+          <h2 class="section-title">شخصیت‌های کلیدی</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="characters-grid">
+          <div class="character-card"><h3>علی</h3></div>
+          <div class="character-card"><h3>پری</h3></div>
+          <div class="character-card"><h3>حمید</h3></div>
+          <div class="character-card"><h3>محمود</h3></div>
+          <div class="character-card"><h3>آقا مسعود</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section themes-section" id="themes">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">لایه‌های معنایی</div>
+          <h2 class="section-title">درونمایه‌های داستان</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="themes-grid">
+          <div class="theme-card"><span>❖</span>عشق و وفاداری</div>
+          <div class="theme-card"><span>❖</span>دشمنی و کینه خانوادگی</div>
+          <div class="theme-card"><span>❖</span>جنگ و دفاع از وطن</div>
+          <div class="theme-card"><span>❖</span>دوستی و فداکاری</div>
+          <div class="theme-card"><span>❖</span>اسارت و دوری</div>
+          <div class="theme-card"><span>❖</span>بخشش و بازگشت</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="container">
+        <blockquote>
+          گاهی برای رسیدن به عشق، باید از میان سال‌ها دوری،
+          زخم‌های جنگ و کینه‌هایی عبور کرد که نسل‌ها به ارث گذاشته‌اند.
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="section details-section" id="details">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">اطلاعات کتاب</div>
+          <h2 class="section-title">مشخصات اثر</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="details-card">
+          <div class="detail-item">
+            <div class="detail-label">عنوان اثر</div>
+            <div class="detail-value">عشق خون‌آلود</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">نویسنده</div>
+            <div class="detail-value">حسین محمدی</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">ژانر</div>
+            <div class="detail-value">درام عاشقانه، اجتماعی</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">زمینه داستان</div>
+            <div class="detail-value">دفاع مقدس</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">شخصیت محوری</div>
+            <div class="detail-value">علی و پری</div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-label">موضوع محوری</div>
+            <div class="detail-value">عشق، جنگ و بخشش</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reading-section" id="reading">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">دنبال کردن داستان</div>
+          <h2 class="section-title">قسمت‌های منتشرشده</h2>
+          <div class="section-line"></div>
+        </div>
+
+        <p class="reading-text">
+          قسمت‌هایی از داستان «عشق خون‌آلود» در کانال‌های نویسنده
+          منتشر شده است. برای خواندن بخش‌های منتشرشده و دنبال کردن
+          ادامه داستان، از پیوندهای زیر استفاده کنید.
+        </p>
+
+        <div class="reading-buttons">
+          <a class="reading-button"
+             href="https://t.me/JahanNab"
+             target="_blank"
+             rel="noopener noreferrer">
+            مطالعه در کانال تلگرام
+          </a>
+
+          <a class="reading-button"
+             href="https://eitaa.com/JahanNab"
+             target="_blank"
+             rel="noopener noreferrer">
+            مطالعه در کانال ایتا
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="author-note">
+      <div class="container">
+        <p>
+          «عشق خون‌آلود» روایتی از انسان‌هایی است که در میان
+          حوادث بزرگ زندگی، برای عشق، وفاداری و دوباره آغاز کردن
+          تلاش می‌کنند.
+        </p>
+        <span class="author-name">حسین محمدی</span>
+      </div>
+    </section>
+
+    <div class="back-area">
+      <div class="container">
+        <a class="back-button" href="../index.html#books">
+          بازگشت به مجموعه کتاب‌ها ←
+        </a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      © حسین محمدی آمیرزا | عشق خون‌آلود
+    </div>
+  </footer>
+
+</body>
+</html>
