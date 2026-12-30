@@ -3,313 +3,343 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17100D">
-  <meta name="description" content="جهان ناب؛ خانه آثار ادبی، داستان، شعر، تاریخ، فرهنگ و اندیشه حسین محمدی آمیرزا.">
-  <meta property="og:title" content="جهان ناب | دنیای آثار و اندیشه">
-  <meta property="og:description" content="فراتر از واژه‌ها، به ژرفای اندیشه.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="fa_IR">
-  <meta name="twitter:card" content="summary">
-  <title>جهان ناب | خانه آثار و اندیشه</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100e">
+  <meta name="description" content="حجره؛ بازار بزرگ فرصت‌های کسب‌وکار، محصولی از جهان ناب">
+  <title>حجره | بازار بزرگ فرصت‌های کسب‌وکار</title>
 
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+
+  <script src="app.js" defer></script>
 </head>
 
 <body>
-  <div class="page-glow" aria-hidden="true"></div>
 
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="صفحه اصلی جهان ناب">
-      <span class="brand-symbol">✦</span>
-      <span>جهان ناب</span>
-    </a>
+<header class="topbar">
+  <a href="#home" class="brand">
+    <span class="brand-mark">ح</span>
+    <span>
+      <b>حُجره</b>
+      <small>محصولی از جهان ناب</small>
+    </span>
+  </a>
 
-    <button id="menuToggle" class="menu-toggle"
-      aria-label="باز کردن منو" aria-expanded="false"
-      aria-controls="mainNav">☰</button>
+  <button id="menuToggle" class="menu-toggle"
+          aria-label="باز کردن منو">☰</button>
 
-    <nav id="mainNav" aria-label="منوی اصلی">
-      <a href="#home">خانه</a>
-      <a href="#channels">کانال‌ها</a>
-      <a href="#library">کتابخانه</a>
-      <a href="#featured">اثر ویژه</a>
-      <a href="#about">درباره جهان ناب</a>
-    </nav>
+  <nav id="mainNav">
+    <a href="#home">خانه</a>
+    <a href="#market">بازار</a>
+    <a href="#booths">حجره‌ها</a>
+    <a href="#workspace">مدیریت حجره</a>
+    <a href="#about">درباره ما</a>
+  </nav>
 
-    <a class="header-cta" href="#library">کشف آثار <span>↙</span></a>
-  </header>
+  <a href="#workspace" class="top-cta">ساخت حجره</a>
+</header>
 
-  <main>
-    <section class="hero section-shell" id="home">
-      <div class="hero-content">
-        <span class="eyebrow">
-          <span class="eyebrow-star">✦</span>
-          خانه ادبیات، فرهنگ و اندیشه
+<main>
+
+  <section class="hero shell" id="home">
+    <div class="hero-copy">
+      <span class="eyebrow">بازار بزرگ فرصت‌های کسب‌وکار</span>
+
+      <h1>
+        از یک حجره
+        <br>
+        <em>تا یک جهان کسب‌وکار</em>
+      </h1>
+
+      <p>
+        فضایی برای معرفی محصولات و خدمات،
+        یافتن مشتری، کشف فرصت‌ها و ارتباط
+        میان صاحبان کسب‌وکار در سراسر جهان.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#market" class="btn primary">ورود به بازار</a>
+        <a href="#workspace" class="btn secondary">ساخت حجره من</a>
+      </div>
+
+      <p class="subnote">
+        عضویت پایه در دوره آغازین رایگان است.
+      </p>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="ring ring-a"></div>
+      <div class="ring ring-b"></div>
+
+      <div class="hero-seal">
+        <span>بازار</span>
+        <strong>حُجره</strong>
+        <small>JAHAN NAB</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits shell">
+    <article>
+      <span>◇</span>
+      <b>محصولات</b>
+      <small>کالا، کتاب و آثار</small>
+    </article>
+
+    <article>
+      <span>✧</span>
+      <b>خدمات</b>
+      <small>تخصص و مهارت</small>
+    </article>
+
+    <article>
+      <span>⌘</span>
+      <b>همکاری</b>
+      <small>نیازها و فرصت‌ها</small>
+    </article>
+
+    <article>
+      <span>◎</span>
+      <b>ارتباط</b>
+      <small>پیوند عرضه و تقاضا</small>
+    </article>
+  </section>
+
+  <section class="section shell" id="market">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">بازار حجره‌ها</span>
+        <h2>کشف محصولات و خدمات</h2>
+        <p>محصولات و خدمات عرضه‌شده در حجره‌ها</p>
+      </div>
+
+      <input
+        id="marketSearch"
+        class="search"
+        type="search"
+        placeholder="جست‌وجو در بازار..."
+        aria-label="جست‌وجو">
+    </div>
+
+    <div class="filters">
+      <select id="marketType">
+        <option value="">همه انواع</option>
+        <option value="محصول">محصول</option>
+        <option value="خدمت">خدمت</option>
+        <option value="فرصت همکاری">فرصت همکاری</option>
+      </select>
+
+      <select id="marketCategory">
+        <option value="">همه دسته‌ها</option>
+        <option>کتاب و نشر</option>
+        <option>هنر و صنایع‌دستی</option>
+        <option>آموزش</option>
+        <option>خدمات تخصصی</option>
+        <option>کالا و تولید</option>
+        <option>سایر</option>
+      </select>
+    </div>
+
+    <div id="marketGrid" class="market-grid">
+      <div class="empty">
+        هنوز محصولی ثبت نشده است.
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell" id="booths">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">فضای کسب‌وکار اعضا</span>
+        <h2>حجره‌ها</h2>
+        <p>
+          هر عضو می‌تواند با یک حساب،
+          چند حجره مستقل داشته باشد.
+        </p>
+      </div>
+    </div>
+
+    <div id="boothGrid" class="booth-grid">
+      <div class="empty">
+        هنوز حجره‌ای ایجاد نشده است.
+      </div>
+    </div>
+  </section>
+
+  <section class="section shell workspace" id="workspace">
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">پنل اعضا</span>
+        <h2>مدیریت حجره‌های من</h2>
+        <p>ساخت حجره و مدیریت فعالیت‌های تجاری</p>
+      </div>
+
+      <span class="status-pill">نسخه آزمایشی</span>
+    </div>
+
+    <div class="workspace-grid">
+
+      <form id="boothForm" class="panel">
+        <h3>ایجاد حجره جدید</h3>
+
+        <label for="ownerName">نام صاحب حساب</label>
+        <input id="ownerName" maxlength="80"
+               placeholder="نام شما" required>
+
+        <label for="boothName">نام حجره</label>
+        <input id="boothName" maxlength="100"
+               placeholder="نام کسب‌وکار" required>
+
+        <label for="boothKind">نوع فعالیت</label>
+        <select id="boothKind">
+          <option>فروشگاه</option>
+          <option>خدمات</option>
+          <option>هنر و صنایع‌دستی</option>
+          <option>آموزش</option>
+          <option>کسب‌وکار</option>
+        </select>
+
+        <label for="boothBio">معرفی حجره</label>
+        <textarea id="boothBio" rows="4"
+                  maxlength="500"
+                  placeholder="درباره فعالیت خود بنویسید"></textarea>
+
+        <label for="boothPhone">شماره تلفن</label>
+        <input id="boothPhone" type="tel"
+               placeholder="شماره تماس">
+
+        <button class="btn primary full" type="submit">
+          ایجاد حجره
+        </button>
+      </form>
+
+      <form id="listingForm" class="panel">
+        <h3>ثبت محصول، خدمت یا فرصت</h3>
+
+        <label for="listingBooth">انتخاب حجره</label>
+        <select id="listingBooth" required>
+          <option value="">ابتدا حجره بسازید</option>
+        </select>
+
+        <label for="listingTitle">عنوان</label>
+        <input id="listingTitle" maxlength="140"
+               placeholder="عنوان محصول یا خدمت" required>
+
+        <label for="listingType">نوع آگهی</label>
+        <select id="listingType">
+          <option>محصول</option>
+          <option>خدمت</option>
+          <option>فرصت همکاری</option>
+        </select>
+
+        <label for="listingCategory">دسته‌بندی</label>
+        <select id="listingCategory">
+          <option>کتاب و نشر</option>
+          <option>هنر و صنایع‌دستی</option>
+          <option>آموزش</option>
+          <option>خدمات تخصصی</option>
+          <option>کالا و تولید</option>
+          <option>سایر</option>
+        </select>
+
+        <label for="listingDescription">توضیحات</label>
+        <textarea id="listingDescription" rows="4"
+                  maxlength="1200"
+                  placeholder="توضیحات محصول یا خدمت"></textarea>
+
+        <label for="listingPrice">قیمت</label>
+        <input id="listingPrice"
+               placeholder="قیمت یا توافقی">
+
+        <label for="listingMode">روش عرضه</label>
+        <select id="listingMode">
+          <option value="هر دو">معرفی و سفارش</option>
+          <option value="معرفی رایگان">فقط معرفی</option>
+          <option value="سفارش">پذیرش سفارش</option>
+        </select>
+
+        <button class="btn primary full" type="submit">
+          انتشار آگهی
+        </button>
+      </form>
+
+    </div>
+
+    <div class="panel membership">
+      <div>
+        <span class="eyebrow">عضویت تجاری</span>
+        <h3>عضویت پایه و تجاری</h3>
+
+        <p>
+          عضویت پایه برای معرفی و تبلیغ رایگان است.
+          عضویت تجاری امکان نمایش شماره تماس
+          و ارتباط مستقیم را فراهم می‌کند.
+        </p>
+
+        <p class="warning">
+          پرداخت واقعی در این نسخه فعال نیست.
+        </p>
+      </div>
+
+      <div class="membership-actions">
+        <span id="membershipState" class="status-pill">
+          عضویت پایه
         </span>
 
-        <h1>
-          به جهان<br>
-          <span class="gold-text">ناب</span> خوش آمدید
-        </h1>
-
-        <p class="hero-description">
-          فراتر از واژه‌ها، به ژرفای اندیشه؛
-          دریچه‌ای به دنیای داستان، شعر، تاریخ، فرهنگ و هنر.
-          اینجا خانه آثار حسین محمدی آمیرزاست.
-        </p>
-
-        <div class="hero-actions">
-          <a class="primary-btn" href="#library">ورود به کتابخانه <span>←</span></a>
-          <a class="secondary-btn" href="#channels">همراه جهان ناب شوید</a>
-        </div>
-
-        <div class="hero-note">
-          <span class="note-line"></span>
-          اندیشه، روایت و آفرینش؛ در یک جهان
-        </div>
-      </div>
-
-      <div class="hero-art" aria-label="نشان نمادین جهان ناب">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="orbit orbit-three"></div>
-        <div class="art-star star-one">✦</div>
-        <div class="art-star star-two">✧</div>
-        <div class="art-center">
-          <span>جهان</span>
-          <strong>ناب</strong>
-          <small>JAHAN NAB</small>
-        </div>
-      </div>
-    </section>
-
-    <section class="stats-strip section-shell" aria-label="ویژگی‌های جهان ناب">
-      <div><span class="stat-symbol">✧</span><strong>ادبیات</strong><small>داستان و شعر</small></div>
-      <div><span class="stat-symbol">❖</span><strong>فرهنگ</strong><small>هویت و هنر</small></div>
-      <div><span class="stat-symbol">⌘</span><strong>تاریخ</strong><small>پژوهش و روایت</small></div>
-      <div><span class="stat-symbol">✦</span><strong>اندیشه</strong><small>دانش و آگاهی</small></div>
-    </section>
-
-    <section class="section-shell section-block" id="channels">
-      <div class="section-heading">
-        <span class="eyebrow">در کنار ما باشید</span>
-        <h2>جهان ناب را <span class="gold-text">دنبال کنید</span></h2>
-        <p>برای دریافت تازه‌ترین معرفی آثار و مطالب، به کانال‌های جهان ناب بپیوندید.</p>
-      </div>
-
-      <div class="channel-grid">
-        <article class="channel-card telegram-card">
-          <div class="channel-icon">✈</div>
-          <span class="card-kicker">ارتباط جهانی</span>
-          <h3>تلگرام</h3>
-          <p>همراهی با جهان ناب برای فارسی‌زبانان ایران و سراسر جهان.</p>
-          <a class="channel-btn" href="https://t.me/JahanNab"
-             target="_blank" rel="noopener noreferrer">ورود به کانال <span>←</span></a>
-        </article>
-
-        <article class="channel-card eitaa-card">
-          <div class="channel-icon">◉</div>
-          <span class="card-kicker">همراهی در ایران</span>
-          <h3>ایتا</h3>
-          <p>به جمع خوانندگان و همراهان جهان ناب در ایتا بپیوندید.</p>
-          <a class="channel-btn"
-             href="https://eitaa.com/joinchat/3108046720C2d8cca8e03"
-             target="_blank" rel="noopener noreferrer">ورود به کانال <span>←</span></a>
-        </article>
-
-        <article class="channel-card bale-card">
-          <div class="channel-icon">◈</div>
-          <span class="card-kicker">در حال آماده‌سازی</span>
-          <h3>بله</h3>
-          <p>بخش جهان ناب در پیام‌رسان بله پس از آماده‌شدن لینک رسمی فعال خواهد شد.</p>
-          <span class="coming-soon">به‌زودی فعال می‌شود</span>
-        </article>
-      </div>
-
-      <div class="share-box">
-        <div>
-          <span class="eyebrow">جهان ناب را گسترش دهید</span>
-          <h3>این جهان را با دوستانتان قسمت کنید</h3>
-          <p>اگر به ادبیات، تاریخ و فرهنگ علاقه‌مندید، جهان ناب را معرفی کنید.</p>
-        </div>
-        <button id="shareBtn" class="share-btn" type="button">
-          اشتراک‌گذاری <span>↗</span>
+        <button id="demoMembershipBtn"
+                class="btn secondary" type="button">
+          آزمایش عضویت تجاری
         </button>
       </div>
-    </section>
-
-    <section class="section-shell section-block" id="library">
-      <div class="section-heading">
-        <span class="eyebrow">گنجینه آثار</span>
-        <h2>کتابخانه <span class="gold-text">جهان ناب</span></h2>
-        <p>آثار در دسته‌های مختلف گردآوری می‌شوند تا دسترسی به آن‌ها آسان‌تر باشد.</p>
-      </div>
-
-      <div class="category-grid">
-        <article class="category-card">
-          <span class="category-symbol">✧</span>
-          <h3>کتاب و رمان</h3>
-          <p>جهان روایت‌های بلند و داستان‌های ماندگار</p>
-          <span class="category-status">در حال تکمیل</span>
-        </article>
-
-        <article class="category-card">
-          <span class="category-symbol">❖</span>
-          <h3>داستان و شعر</h3>
-          <p>روایت‌ها، داستان‌های کوتاه و سروده‌ها</p>
-          <span class="category-status">در حال تکمیل</span>
-        </article>
-
-        <article class="category-card">
-          <span class="category-symbol">⌘</span>
-          <h3>پژوهش تاریخی</h3>
-          <p>تاریخ، فرهنگ و پژوهش‌های مستند</p>
-          <span class="category-status">در حال تکمیل</span>
-        </article>
-
-        <article class="category-card">
-          <span class="category-symbol">✦</span>
-          <h3>فیلمنامه و نمایش</h3>
-          <p>آثار نمایشی و روایت‌های تصویری</p>
-          <span class="category-status">در حال تکمیل</span>
-        </article>
-      </div>
-
-      <!-- مدیریت آثار -->
-      <div class="library-manager">
-        <div class="manager-heading">
-          <span class="eyebrow">بخش مدیریت آثار</span>
-          <h3>گنجینه شخصی من</h3>
-          <p>آثار خود را ثبت، دسته‌بندی و برای انتشار آماده کن.</p>
-        </div>
-
-        <form id="workForm" class="work-form">
-          <div class="form-group">
-            <label for="workTitle">عنوان اثر</label>
-            <input id="workTitle" name="title" type="text"
-              placeholder="عنوان کتاب، داستان یا پژوهش" required>
-          </div>
-
-          <div class="form-group">
-            <label for="workCategory">دسته‌بندی</label>
-            <select id="workCategory" name="category" required>
-              <option value="">انتخاب دسته</option>
-              <option value="کتاب و رمان">کتاب و رمان</option>
-              <option value="داستان و شعر">داستان و شعر</option>
-              <option value="پژوهش تاریخی">پژوهش تاریخی</option>
-              <option value="فیلمنامه و نمایش">فیلمنامه و نمایش</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="workDescription">توضیحات اثر</label>
-            <textarea id="workDescription" name="description"
-              rows="4" placeholder="توضیح کوتاهی درباره اثر بنویس..."></textarea>
-          </div>
-
-          <div class="form-group">
-            <label for="workFile">انتخاب فایل اثر</label>
-            <input id="workFile" name="file" type="file"
-              accept=".pdf,.doc,.docx,.txt">
-            <small>فرمت‌های مجاز: PDF، Word و TXT</small>
-          </div>
-
-          <div class="form-group">
-            <label for="workStatus">وضعیت اثر</label>
-            <select id="workStatus" name="status">
-              <option value="پیش‌نویس">پیش‌نویس</option>
-              <option value="آماده انتشار">آماده انتشار</option>
-              <option value="منتشرشده">منتشرشده</option>
-            </select>
-          </div>
-
-          <button class="primary-btn" type="submit">ثبت اثر در کتابخانه</button>
-        </form>
-
-        <div class="manager-library">
-          <div class="manager-list-heading">
-            <h3>آثار ثبت‌شده</h3>
-            <input id="workSearch" type="search"
-              placeholder="جست‌وجو در آثار..."
-              aria-label="جست‌وجوی آثار">
-          </div>
-
-          <div id="workList" class="work-list" aria-live="polite">
-            <p class="empty-library">هنوز اثری ثبت نشده است.</p>
-          </div>
-        </div>
-
-        <p class="manager-notice">
-          این نسخه هنوز آزمایشی است. اطلاعات در مرورگر همین دستگاه نگهداری
-          خواهد شد و بخش مدیریت هنوز رمز عبور یا همگام‌سازی آنلاین ندارد.
-        </p>
-      </div>
-    </section>
-
-    <section class="featured-section section-shell section-block" id="featured">
-      <div class="featured-decoration" aria-hidden="true">✦</div>
-      <div class="featured-content">
-        <span class="eyebrow">هدیه آغازین جهان ناب</span>
-        <h2>عشق <span class="gold-text">خون‌آلود</span></h2>
-        <p>
-          روایتی از عشق، سرنوشت، رنج و روزگار؛
-          داستانی از دل زندگی و مناسبات انسانی که به‌عنوان هدیه آغازین جهان ناب
-          برای دسترسی آزاد همگان عرضه می‌شود.
-        </p>
-        <div class="featured-actions">
-          <span class="free-label">مطالعه کاملاً رایگان</span>
-          <span class="availability-note">نسخه مطالعه به‌زودی در این بخش قرار می‌گیرد.</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-shell section-block about-section" id="about">
-      <div class="about-mark">✦</div>
-      <div>
-        <span class="eyebrow">درباره این مجموعه</span>
-        <h2>جهان ناب؛ خانه آثار و <span class="gold-text">اندیشه</span></h2>
-        <p>
-          جهان ناب بستری برای معرفی، نگهداری و انتشار آثار ادبی، هنری،
-          تاریخی و فرهنگی است؛ مجموعه‌ای برای پیوند دادن نویسنده،
-          اندیشه و مخاطبان فارسی‌زبان.
-        </p>
-        <p>
-          آثار این مجموعه با نظارت مستقیم پدیدآورنده معرفی و منتشر می‌شوند.
-          محتوای ادبی و پژوهشی متعلق به پدیدآورندگان آن‌هاست.
-        </p>
-      </div>
-    </section>
-
-    <section class="install-section section-shell" id="installSection" hidden>
-      <div>
-        <span class="eyebrow">همیشه همراه شما</span>
-        <h3>جهان ناب را روی گوشی نصب کنید</h3>
-        <p>برای دسترسی آسان‌تر، نسخه وب‌اپ را به صفحه اصلی گوشی اضافه کنید.</p>
-      </div>
-      <button id="installBtn" class="primary-btn" type="button">نصب اپلیکیشن</button>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <a class="brand footer-brand" href="#home">
-      <span class="brand-symbol">✦</span>
-      <span>جهان ناب</span>
-    </a>
-    <p>فراتر از واژه‌ها، به ژرفای اندیشه.</p>
-    <div class="footer-links">
-      <a href="#channels">کانال‌ها</a>
-      <a href="#library">کتابخانه</a>
-      <a href="#about">درباره ما</a>
-      <a href="#home">بازگشت به بالا ↑</a>
     </div>
-    <small>© جهان ناب — تمامی حقوق آثار متعلق به پدیدآورندگان آن‌هاست.</small>
-  </footer>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div class="panel">
+      <div class="section-head compact">
+        <div>
+          <h3>آگهی‌های من</h3>
+          <p>مدیریت آگهی‌های ثبت‌شده</p>
+        </div>
 
-  <script src="app.js" defer></script>
+        <button id="exportBtn"
+                class="btn secondary" type="button">
+          پشتیبان‌گیری
+        </button>
+      </div>
+
+      <div id="myListings" class="my-listings">
+        <div class="empty">
+          هنوز آگهی‌ای ثبت نشده است.
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="section shell about" id="about">
+    <span class="eyebrow">چشم‌انداز حجره</span>
+
+    <h2>حجره؛ محصولی از جهان ناب</h2>
+
+    <p>
+      امروز با یک بازار آزمایشی آغاز می‌کنیم.
+      هدف آینده، ایجاد شبکه‌ای برای اتصال
+      انسان‌ها، کسب‌وکارها، نیازها،
+      توانایی‌ها و فرصت‌های اقتصادی در سراسر جهان است.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <b>حُجره</b>
+  <span>محصولی از جهان ناب</span>
+  <small>بازار بزرگ فرصت‌های کسب‌وکار</small>
+</footer>
+
+<div id="toast" class="toast"
+     role="status" aria-live="polite"></div>
+
 </body>
 </html>
