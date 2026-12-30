@@ -1,21 +1,19 @@
 
 {
-  "id": "./",
-  "name": "جهان ناب",
-  "short_name": "جهان ناب",
-  "description": "خانه آثار ادبی، داستان، شعر، تاریخ، فرهنگ و اندیشه",
+  "name": "حُجره | بازار بزرگ فرصت‌های کسب‌وکار",
+  "short_name": "حُجره",
+  "description": "از یک حجره تا یک جهان کسب‌وکار",
   "lang": "fa",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#101014",
-  "theme_color": "#101014",
-  "categories": ["books", "education", "entertainment"],
+  "background_color": "#101820",
+  "theme_color": "#101820",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
