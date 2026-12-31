@@ -1,8 +1,7 @@
-
 "use strict";
 
 /* =====================================================
-   HOJREH — SERVICE WORKER v6
+   HOJREH — SERVICE WORKER v7
    Smart Network First
    Reliable Cache · Offline Resilience
    Product of Jahan Nab
@@ -13,7 +12,7 @@
 ===================================================== */
 
 const CACHE_PREFIX = "hojreh-cache-";
-const CACHE_NAME = `${CACHE_PREFIX}v6`;
+const CACHE_NAME = `${CACHE_PREFIX}v7`;
 
 const SCOPE_URL = new URL(self.registration.scope);
 const SCOPE_PATH = SCOPE_URL.pathname;
@@ -34,7 +33,7 @@ const CORE_FILES = [
   "./style.css",
   "./app.js",
   "./manifest.json",
-  "./icon.svg"
+  "./icon.png"
 ];
 
 /*
@@ -289,7 +288,7 @@ self.addEventListener("fetch", (event) => {
       try {
         /*
           پاسخ شبکه بدون انتظار برای تکمیل
-          عملیات ذخیره کش به کاربر تحویل می‌شود.
+          عملیات ذخیره کش به کاربر تحویل داده می‌شود.
         */
 
         return await networkPromise;
