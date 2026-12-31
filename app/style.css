@@ -1267,10 +1267,6 @@
 
   .topbar nav.active { display: flex; }
 
-  body:has(.topbar nav.active) {
-    overflow: hidden;
-  }
-
   .topbar nav a {
     min-height: 44px;
     display: flex;
@@ -1450,4 +1446,47 @@
   .card-tag {
     background: rgba(224, 179, 106, .12);
   }
+}
+
+/* =========================================
+   HOJREH — FINAL POLISH
+========================================= */
+
+/* Native form validation feedback */
+@supports selector(input:user-invalid) {
+  input:user-invalid,
+  select:user-invalid,
+  textarea:user-invalid {
+    border-color: var(--danger-strong);
+  }
+
+  input:user-invalid:focus,
+  select:user-invalid:focus,
+  textarea:user-invalid:focus {
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--danger) 16%, transparent);
+  }
+}
+
+/* Safe area for mobile devices */
+.toast {
+  bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+}
+
+/* Better keyboard interaction */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline-color: var(--gold-bright);
+  outline-offset: 3px;
+}
+
+/* Prevent long content from breaking layouts */
+.market-card,
+.booth-card,
+.panel,
+.my-listing {
+  overflow-wrap: anywhere;
 }
