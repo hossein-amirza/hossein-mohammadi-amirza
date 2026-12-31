@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -10,6 +9,7 @@
 
   const CONFIG = Object.freeze({
     DB_KEY: "hojreh_data_v1",
+    ICON_PATH: "./icon.png",
     MAX_BACKUP_SIZE: 2 * 1024 * 1024,
     MAX_BOOTHS: 10000,
     MAX_LISTINGS: 50000,
