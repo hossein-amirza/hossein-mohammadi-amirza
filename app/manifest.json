@@ -3,132 +3,21 @@
   "id": "./",
   "name": "حُجره | بازار بزرگ فرصت‌های کسب‌وکار",
   "short_name": "حُجره",
-  "description": "از یک حجره تا یک جهان کسب‌وکار؛ بستری برای معرفی محصولات و خدمات، ساخت حجره و کشف فرصت‌های همکاری. محصولی از جهان ناب.",
+  "description": "بازار بزرگ فرصت‌های کسب‌وکار؛ محصولی از جهان ناب.",
   "lang": "fa",
   "dir": "rtl",
-
   "start_url": "./index.html",
   "scope": "./",
-
   "display": "standalone",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone",
-    "minimal-ui"
-  ],
   "orientation": "portrait-primary",
-
   "background_color": "#100d0a",
   "theme_color": "#100d0a",
-
-  "categories": [
-    "business",
-    "productivity",
-    "shopping"
-  ],
-
-  "prefer_related_applications": false,
-"icons": [
-  {
-    "src": "./icon.png",
-    "sizes": "1254x1254",
-    "type": "image/png",
-    "purpose": "any maskable"
-  }
-]
-    },
+  "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
+      "src": "./icon.png",
+      "sizes": "1254x1254",
       "type": "image/png",
       "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "./icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
     }
-  ],
-
-  "shortcuts": [
-    {
-      "name": "بازار",
-      "short_name": "بازار",
-      "description": "کشف محصولات و خدمات",
-      "url": "./index.html#market",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "مدیریت حجره",
-      "short_name": "حجره من",
-      "description": "ساخت و مدیریت حجره",
-      "url": "./index.html#workspace",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "درباره حجره",
-      "short_name": "درباره",
-      "description": "چشم‌انداز حجره",
-      "url": "./index.html#about",
-      "icons": [
-        {
-          "src": "./icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    }
-  ],
-
-  "screenshots": [
-    {
-      "src": "./screenshot-mobile.png",
-      "sizes": "1080x1920",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "بازار حجره در موبایل"
-    },
-    {
-      "src": "./screenshot-desktop.png",
-      "sizes": "1920x1080",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "بازار حجره در دسکتاپ"
-    }
-  ],
-
-  "launch_handler": {
-    "client_mode": "navigate-existing"
-  },
-
-  "handle_links": "preferred",
-
-  "edge_side_panel": {
-    "preferred_width": 420
-  }
+  ]
 }
