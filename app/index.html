@@ -1,241 +1,314 @@
 
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" xml:lang="fa">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#11100e">
-  <meta name="description" content="حجره؛ بازار بزرگ فرصت‌های کسب‌وکار، محصولی از جهان ناب">
+
+  <!-- Essential browser settings -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#100d0a">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- SEO -->
   <title>حجره | بازار بزرگ فرصت‌های کسب‌وکار</title>
 
+  <meta
+    name="description"
+    content="حجره، بازار بزرگ فرصت‌های کسب‌وکار؛ بستری برای معرفی محصولات و خدمات، ساخت حجره، کشف فرصت‌های همکاری و پیوند عرضه و تقاضا. محصولی از جهان ناب."
+  >
+
+  <meta name="author" content="جهان ناب">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="application-name" content="حجره">
+
+  <link
+    rel="canonical"
+    href="https://hossein-amirza.github.io/hossein-mohammadi-amirza/app/"
+  >
+
+  <!-- PWA -->
   <link rel="manifest" href="manifest.json">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="حجره">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:site_name" content="حجره">
+
+  <meta
+    property="og:title"
+    content="حجره | بازار بزرگ فرصت‌های کسب‌وکار"
+  >
+
+  <meta
+    property="og:description"
+    content="محصولات، خدمات، حجره‌ها و فرصت‌های کسب‌وکار را کشف کنید."
+  >
+
+  <meta
+    property="og:url"
+    content="https://hossein-amirza.github.io/hossein-mohammadi-amirza/app/"
+  >
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta
+    name="twitter:title"
+    content="حجره | بازار بزرگ فرصت‌های کسب‌وکار"
+  >
+  <meta
+    name="twitter:description"
+    content="بازار بزرگ فرصت‌های کسب‌وکار؛ محصولی از جهان ناب."
+  >
+
+  <!-- Available icon -->
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Main stylesheet -->
   <link rel="stylesheet" href="style.css">
 
+  <!-- Application script -->
   <script src="app.js" defer></script>
 </head>
 
 <body>
 
-<header class="topbar">
-  <a href="#home" class="brand">
-    <span class="brand-mark">ح</span>
-    <span>
-      <b>حُجره</b>
-      <small>محصولی از جهان ناب</small>
-    </span>
+  <!-- Accessibility: skip navigation -->
+  <a href="#mainContent" class="skip-link">
+    پرش به محتوای اصلی
   </a>
 
-  <button id="menuToggle" class="menu-toggle"
-          aria-label="باز کردن منو">☰</button>
+  <!-- HEADER -->
+  <header class="topbar">
 
-  <nav id="mainNav">
-    <a href="#home">خانه</a>
-    <a href="#market">بازار</a>
-    <a href="#booths">حجره‌ها</a>
-    <a href="#workspace">مدیریت حجره</a>
-    <a href="#about">درباره ما</a>
-  </nav>
+    <a
+      href="#home"
+      class="brand"
+      aria-label="حجره، صفحه اصلی"
+    >
+      <span class="brand-mark" aria-hidden="true">ح</span>
 
-  <a href="#workspace" class="top-cta">ساخت حجره</a>
-</header>
+      <span class="brand-text">
+        <b>حُجره</b>
+        <small>محصولی از جهان ناب</small>
+      </span>
+    </a>
 
-<main>
+    <button
+      id="menuToggle"
+      class="menu-toggle"
+      type="button"
+      aria-label="باز کردن منو"
+      aria-controls="mainNav"
+      aria-expanded="false"
+    >
+      <span class="menu-icon" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
 
-  <section class="hero shell" id="home">
-    <div class="hero-copy">
-      <span class="eyebrow">بازار بزرگ فرصت‌های کسب‌وکار</span>
+    <nav
+      id="mainNav"
+      aria-label="منوی اصلی"
+    >
+      <a href="#home">خانه</a>
+      <a href="#market">بازار</a>
+      <a href="#booths">حجره‌ها</a>
+      <a href="#workspace">مدیریت حجره</a>
+      <a href="#about">درباره حجره</a>
+    </nav>
 
-      <h1>
-        از یک حجره
-        <br>
-        <em>تا یک جهان کسب‌وکار</em>
-      </h1>
+    <a href="#workspace" class="top-cta">
+      ساخت حجره
+    </a>
 
-      <p>
-        فضایی برای معرفی محصولات و خدمات،
-        یافتن مشتری، کشف فرصت‌ها و ارتباط
-        میان صاحبان کسب‌وکار در سراسر جهان.
-      </p>
+  </header>
 
-      <div class="hero-actions">
-        <a href="#market" class="btn primary">ورود به بازار</a>
-        <a href="#workspace" class="btn secondary">ساخت حجره من</a>
-      </div>
+  <!-- MAIN -->
+  <main id="mainContent" tabindex="-1">
 
-      <p class="subnote">
-        عضویت پایه در دوره آغازین رایگان است.
-      </p>
-    </div>
+    <!-- HERO -->
+    <section
+      class="hero shell"
+      id="home"
+      aria-labelledby="heroTitle"
+    >
 
-    <div class="hero-visual" aria-hidden="true">
-      <div class="ring ring-a"></div>
-      <div class="ring ring-b"></div>
+      <div class="hero-copy">
 
-      <div class="hero-seal">
-        <span>بازار</span>
-        <strong>حُجره</strong>
-        <small>JAHAN NAB</small>
-      </div>
-    </div>
-  </section>
+        <span class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          بازار بزرگ فرصت‌های کسب‌وکار
+        </span>
 
-  <section class="benefits shell">
-    <article>
-      <span>◇</span>
-      <b>محصولات</b>
-      <small>کالا، کتاب و آثار</small>
-    </article>
+        <h1 id="heroTitle">
+          از یک حجره
+          <br>
+          <em>تا یک جهان کسب‌وکار</em>
+        </h1>
 
-    <article>
-      <span>✧</span>
-      <b>خدمات</b>
-      <small>تخصص و مهارت</small>
-    </article>
-
-    <article>
-      <span>⌘</span>
-      <b>همکاری</b>
-      <small>نیازها و فرصت‌ها</small>
-    </article>
-
-    <article>
-      <span>◎</span>
-      <b>ارتباط</b>
-      <small>پیوند عرضه و تقاضا</small>
-    </article>
-  </section>
-
-  <section class="section shell" id="market">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">بازار حجره‌ها</span>
-        <h2>کشف محصولات و خدمات</h2>
-        <p>محصولات و خدمات عرضه‌شده در حجره‌ها</p>
-      </div>
-
-      <input
-        id="marketSearch"
-        class="search"
-        type="search"
-        placeholder="جست‌وجو در بازار..."
-        aria-label="جست‌وجو">
-    </div>
-
-    <div class="filters">
-      <select id="marketType">
-        <option value="">همه انواع</option>
-        <option value="محصول">محصول</option>
-        <option value="خدمت">خدمت</option>
-        <option value="فرصت همکاری">فرصت همکاری</option>
-      </select>
-
-      <select id="marketCategory">
-        <option value="">همه دسته‌ها</option>
-        <option>کتاب و نشر</option>
-        <option>هنر و صنایع‌دستی</option>
-        <option>آموزش</option>
-        <option>خدمات تخصصی</option>
-        <option>کالا و تولید</option>
-        <option>سایر</option>
-      </select>
-    </div>
-
-    <div id="marketGrid" class="market-grid">
-      <div class="empty">
-        هنوز محصولی ثبت نشده است.
-      </div>
-    </div>
-  </section>
-
-  <section class="section shell" id="booths">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">فضای کسب‌وکار اعضا</span>
-        <h2>حجره‌ها</h2>
         <p>
-          هر عضو می‌تواند با یک حساب،
-          چند حجره مستقل داشته باشد.
+          هر کسب‌وکار، داستانی برای عرضه دارد.
+          هر توانایی، فرصتی برای رشد است.
+          حجره فضایی برای معرفی محصولات و خدمات،
+          کشف فرصت‌ها و پیوند میان صاحبان کسب‌وکار است.
         </p>
+
+        <div class="hero-actions">
+
+          <a href="#market" class="btn primary">
+            <span>ورود به بازار</span>
+            <span class="btn-arrow" aria-hidden="true">←</span>
+          </a>
+
+          <a href="#workspace" class="btn secondary">
+            ساخت حجره من
+          </a>
+
+        </div>
+
+        <p class="subnote">
+          <span class="subnote-icon" aria-hidden="true">✦</span>
+          آغاز مسیر با امکان معرفی رایگان محصولات و خدمات
+        </p>
+
       </div>
-    </div>
 
-    <div id="boothGrid" class="booth-grid">
-      <div class="empty">
-        هنوز حجره‌ای ایجاد نشده است.
+      <div class="hero-visual" aria-hidden="true">
+
+        <div class="ring ring-a"></div>
+        <div class="ring ring-b"></div>
+        <div class="ring ring-c"></div>
+
+        <div class="hero-seal">
+          <span>بازار</span>
+          <strong>حُجره</strong>
+          <small>JAHAN NAB</small>
+        </div>
+
+        <div class="hero-glow"></div>
+
       </div>
-    </div>
-  </section>
 
-  <section class="section shell workspace" id="workspace">
+    </section>
 
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">پنل اعضا</span>
-        <h2>مدیریت حجره‌های من</h2>
-        <p>ساخت حجره و مدیریت فعالیت‌های تجاری</p>
+    <!-- BENEFITS -->
+    <section
+      class="benefits shell"
+      aria-labelledby="benefitsTitle"
+    >
+
+      <h2 id="benefitsTitle" class="sr-only">
+        زمینه‌های فعالیت در حجره
+      </h2>
+
+      <article>
+        <span class="benefit-icon" aria-hidden="true">◇</span>
+        <b>محصولات</b>
+        <small>کالا، کتاب و آثار</small>
+      </article>
+
+      <article>
+        <span class="benefit-icon" aria-hidden="true">✧</span>
+        <b>خدمات</b>
+        <small>تخصص و مهارت</small>
+      </article>
+
+      <article>
+        <span class="benefit-icon" aria-hidden="true">⌘</span>
+        <b>همکاری</b>
+        <small>نیازها و فرصت‌ها</small>
+      </article>
+
+      <article>
+        <span class="benefit-icon" aria-hidden="true">◎</span>
+        <b>ارتباط</b>
+        <small>پیوند عرضه و تقاضا</small>
+      </article>
+
+    </section>
+
+    <!-- MARKET -->
+    <section
+      class="section shell"
+      id="market"
+      aria-labelledby="marketTitle"
+    >
+
+      <div class="section-head">
+
+        <div>
+          <span class="eyebrow">بازار حجره‌ها</span>
+          <h2 id="marketTitle">کشف محصولات و خدمات</h2>
+          <p>
+            آنچه برای عرضه وجود دارد،
+            می‌تواند فرصتی برای دیگران باشد.
+          </p>
+        </div>
+
+        <div class="search-wrap">
+
+          <span class="search-icon" aria-hidden="true">⌕</span>
+
+          <input
+            id="marketSearch"
+            class="search"
+            type="search"
+            placeholder="نام محصول، خدمت یا فرصت..."
+            aria-label="جست‌وجو در بازار حجره"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+
+        </div>
+
       </div>
 
-      <span class="status-pill">نسخه آزمایشی</span>
-    </div>
+      <div
+        class="filters"
+        role="group"
+        aria-label="فیلترهای بازار"
+      >
 
-    <div class="workspace-grid">
-
-      <form id="boothForm" class="panel">
-        <h3>ایجاد حجره جدید</h3>
-
-        <label for="ownerName">نام صاحب حساب</label>
-        <input id="ownerName" maxlength="80"
-               placeholder="نام شما" required>
-
-        <label for="boothName">نام حجره</label>
-        <input id="boothName" maxlength="100"
-               placeholder="نام کسب‌وکار" required>
-
-        <label for="boothKind">نوع فعالیت</label>
-        <select id="boothKind">
-          <option>فروشگاه</option>
-          <option>خدمات</option>
-          <option>هنر و صنایع‌دستی</option>
-          <option>آموزش</option>
-          <option>کسب‌وکار</option>
+        <select
+          id="marketType"
+          aria-label="فیلتر بر اساس نوع آگهی"
+        >
+          <option value="">همه انواع</option>
+          <option value="محصول">محصول</option>
+          <option value="خدمت">خدمت</option>
+          <option value="فرصت همکاری">فرصت همکاری</option>
         </select>
 
-        <label for="boothBio">معرفی حجره</label>
-        <textarea id="boothBio" rows="4"
-                  maxlength="500"
-                  placeholder="درباره فعالیت خود بنویسید"></textarea>
-
-        <label for="boothPhone">شماره تلفن</label>
-        <input id="boothPhone" type="tel"
-               placeholder="شماره تماس">
-
-        <button class="btn primary full" type="submit">
-          ایجاد حجره
-        </button>
-      </form>
-
-      <form id="listingForm" class="panel">
-        <h3>ثبت محصول، خدمت یا فرصت</h3>
-
-        <label for="listingBooth">انتخاب حجره</label>
-        <select id="listingBooth" required>
-          <option value="">ابتدا حجره بسازید</option>
-        </select>
-
-        <label for="listingTitle">عنوان</label>
-        <input id="listingTitle" maxlength="140"
-               placeholder="عنوان محصول یا خدمت" required>
-
-        <label for="listingType">نوع آگهی</label>
-        <select id="listingType">
-          <option>محصول</option>
-          <option>خدمت</option>
-          <option>فرصت همکاری</option>
-        </select>
-
-        <label for="listingCategory">دسته‌بندی</label>
-        <select id="listingCategory">
+        <select
+          id="marketCategory"
+          aria-label="فیلتر بر اساس دسته‌بندی"
+        >
+          <option value="">همه دسته‌ها</option>
           <option>کتاب و نشر</option>
           <option>هنر و صنایع‌دستی</option>
           <option>آموزش</option>
@@ -244,102 +317,495 @@
           <option>سایر</option>
         </select>
 
-        <label for="listingDescription">توضیحات</label>
-        <textarea id="listingDescription" rows="4"
-                  maxlength="1200"
-                  placeholder="توضیحات محصول یا خدمت"></textarea>
-
-        <label for="listingPrice">قیمت</label>
-        <input id="listingPrice"
-               placeholder="قیمت یا توافقی">
-
-        <label for="listingMode">روش عرضه</label>
-        <select id="listingMode">
-          <option value="هر دو">معرفی و سفارش</option>
-          <option value="معرفی رایگان">فقط معرفی</option>
-          <option value="سفارش">پذیرش سفارش</option>
-        </select>
-
-        <button class="btn primary full" type="submit">
-          انتشار آگهی
-        </button>
-      </form>
-
-    </div>
-
-    <div class="panel membership">
-      <div>
-        <span class="eyebrow">عضویت تجاری</span>
-        <h3>عضویت پایه و تجاری</h3>
-
-        <p>
-          عضویت پایه برای معرفی و تبلیغ رایگان است.
-          عضویت تجاری امکان نمایش شماره تماس
-          و ارتباط مستقیم را فراهم می‌کند.
-        </p>
-
-        <p class="warning">
-          پرداخت واقعی در این نسخه فعال نیست.
-        </p>
       </div>
 
-      <div class="membership-actions">
-        <span id="membershipState" class="status-pill">
-          عضویت پایه
+      <div
+        id="marketGrid"
+        class="market-grid"
+        aria-busy="false"
+      >
+
+        <div class="empty">
+          <span class="empty-icon" aria-hidden="true">◇</span>
+          <p>هنوز محصولی ثبت نشده است.</p>
+        </div>
+
+      </div>
+
+      <div
+        id="marketStatus"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+    </section>
+
+    <!-- BOOTHS -->
+    <section
+      class="section shell"
+      id="booths"
+      aria-labelledby="boothsTitle"
+    >
+
+      <div class="section-head">
+
+        <div>
+          <span class="eyebrow">فضای کسب‌وکار اعضا</span>
+
+          <h2 id="boothsTitle">حجره‌ها</h2>
+
+          <p>
+            هر عضو می‌تواند با یک حساب،
+            چند حجره مستقل داشته باشد.
+          </p>
+        </div>
+
+      </div>
+
+      <div
+        id="boothGrid"
+        class="booth-grid"
+        aria-busy="false"
+      >
+
+        <div class="empty">
+          <span class="empty-icon" aria-hidden="true">◇</span>
+          <p>هنوز حجره‌ای ایجاد نشده است.</p>
+        </div>
+
+      </div>
+
+      <div
+        id="boothStatus"
+        class="sr-only"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      ></div>
+
+    </section>
+
+    <!-- WORKSPACE -->
+    <section
+      class="section shell workspace"
+      id="workspace"
+      aria-labelledby="workspaceTitle"
+    >
+
+      <div class="section-head">
+
+        <div>
+          <span class="eyebrow">فضای اختصاصی اعضا</span>
+          <h2 id="workspaceTitle">مدیریت حجره‌های من</h2>
+          <p>
+            ایجاد حجره و مدیریت محصولات،
+            خدمات و فعالیت‌های تجاری
+          </p>
+        </div>
+
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          نسخه آزمایشی
         </span>
 
-        <button id="demoMembershipBtn"
-                class="btn secondary" type="button">
-          آزمایش عضویت تجاری
-        </button>
       </div>
-    </div>
 
-    <div class="panel">
-      <div class="section-head compact">
+      <div class="workspace-grid">
+
+        <!-- CREATE BOOTH -->
+        <form id="boothForm" class="panel">
+
+          <h3>
+            <span class="panel-icon" aria-hidden="true">＋</span>
+            ایجاد حجره جدید
+          </h3>
+
+          <label for="ownerName">
+            نام صاحب حساب
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+
+          <input
+            id="ownerName"
+            name="ownerName"
+            type="text"
+            maxlength="80"
+            placeholder="نام شما"
+            autocomplete="name"
+            enterkeyhint="next"
+            required
+            aria-describedby="ownerNameHelp"
+          >
+
+          <small id="ownerNameHelp" class="sr-only">
+            نام صاحب حساب برای معرفی حجره
+          </small>
+
+          <label for="boothName">
+            نام حجره
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+
+          <input
+            id="boothName"
+            name="boothName"
+            type="text"
+            maxlength="100"
+            placeholder="نام کسب‌وکار"
+            autocomplete="organization"
+            enterkeyhint="next"
+            required
+          >
+
+          <label for="boothKind">
+            نوع فعالیت
+          </label>
+
+          <select id="boothKind" name="boothKind">
+            <option>فروشگاه</option>
+            <option>خدمات</option>
+            <option>هنر و صنایع‌دستی</option>
+            <option>آموزش</option>
+            <option>کسب‌وکار</option>
+          </select>
+
+          <label for="boothBio">
+            معرفی حجره
+          </label>
+
+          <textarea
+            id="boothBio"
+            name="boothBio"
+            rows="4"
+            maxlength="500"
+            placeholder="درباره فعالیت و مزیت‌های کسب‌وکار خود بنویسید"
+            autocomplete="off"
+          ></textarea>
+
+          <label for="boothPhone">
+            شماره تلفن
+          </label>
+
+          <input
+            id="boothPhone"
+            name="boothPhone"
+            type="tel"
+            inputmode="tel"
+            dir="ltr"
+            autocomplete="tel"
+            enterkeyhint="done"
+            pattern="[0-9۰-۹٠-٩+\-\s()]{7,20}"
+            maxlength="20"
+            placeholder="۰۹۱۲۳۴۵۶۷۸۹"
+            aria-describedby="boothPhoneHelp"
+          >
+
+          <small id="boothPhoneHelp" class="sr-only">
+            شماره تماس با کد کشور یا بدون آن؛
+            ارقام فارسی، عربی و انگلیسی پذیرفته می‌شوند.
+          </small>
+
+          <button
+            class="btn primary full"
+            type="submit"
+          >
+            <span class="btn-label">ایجاد حجره</span>
+          </button>
+
+        </form>
+
+        <!-- CREATE LISTING -->
+        <form id="listingForm" class="panel">
+
+          <h3>
+            <span class="panel-icon" aria-hidden="true">＋</span>
+            ثبت محصول، خدمت یا فرصت
+          </h3>
+
+          <label for="listingBooth">
+            انتخاب حجره
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+
+          <select
+            id="listingBooth"
+            name="listingBooth"
+            required
+          >
+            <option value="">
+              ابتدا حجره بسازید
+            </option>
+          </select>
+
+          <label for="listingTitle">
+            عنوان
+            <span class="required" aria-hidden="true">*</span>
+          </label>
+
+          <input
+            id="listingTitle"
+            name="listingTitle"
+            type="text"
+            maxlength="140"
+            placeholder="عنوان محصول یا خدمت"
+            autocomplete="off"
+            enterkeyhint="next"
+            required
+          >
+
+          <label for="listingType">
+            نوع آگهی
+          </label>
+
+          <select id="listingType" name="listingType">
+            <option>محصول</option>
+            <option>خدمت</option>
+            <option>فرصت همکاری</option>
+          </select>
+
+          <label for="listingCategory">
+            دسته‌بندی
+          </label>
+
+          <select
+            id="listingCategory"
+            name="listingCategory"
+          >
+            <option>کتاب و نشر</option>
+            <option>هنر و صنایع‌دستی</option>
+            <option>آموزش</option>
+            <option>خدمات تخصصی</option>
+            <option>کالا و تولید</option>
+            <option>سایر</option>
+          </select>
+
+          <label for="listingDescription">
+            توضیحات
+          </label>
+
+          <textarea
+            id="listingDescription"
+            name="listingDescription"
+            rows="4"
+            maxlength="1200"
+            placeholder="ویژگی‌ها، شرایط و جزئیات محصول یا خدمت"
+            autocomplete="off"
+          ></textarea>
+
+          <label for="listingPrice">
+            قیمت
+          </label>
+
+          <input
+            id="listingPrice"
+            name="listingPrice"
+            type="text"
+            inputmode="decimal"
+            maxlength="60"
+            placeholder="قیمت یا توافقی"
+            autocomplete="off"
+            enterkeyhint="done"
+            aria-describedby="listingPriceHelp"
+          >
+
+          <small id="listingPriceHelp" class="sr-only">
+            قیمت را وارد کنید یا عبارت توافقی را بنویسید.
+          </small>
+
+          <label for="listingMode">
+            روش عرضه
+          </label>
+
+          <select id="listingMode" name="listingMode">
+            <option value="هر دو">معرفی و سفارش</option>
+            <option value="معرفی رایگان">فقط معرفی</option>
+            <option value="سفارش">پذیرش سفارش</option>
+          </select>
+
+          <button
+            class="btn primary full"
+            type="submit"
+          >
+            <span class="btn-label">انتشار آگهی</span>
+          </button>
+
+        </form>
+
+      </div>
+
+      <!-- MEMBERSHIP -->
+      <div class="panel membership">
+
         <div>
-          <h3>آگهی‌های من</h3>
-          <p>مدیریت آگهی‌های ثبت‌شده</p>
+
+          <span class="eyebrow">
+            سطح عضویت
+          </span>
+
+          <h3>عضویت پایه و تجاری</h3>
+
+          <p>
+            عضویت پایه برای معرفی محصولات و خدمات طراحی شده است.
+            عضویت تجاری در طرح آینده می‌تواند امکانات
+            ارتباط مستقیم و تجاری بیشتری فراهم کند.
+          </p>
+
+          <p class="warning">
+            <span class="warning-icon" aria-hidden="true">⚠</span>
+            پرداخت و فعال‌سازی واقعی عضویت تجاری هنوز راه‌اندازی نشده است.
+          </p>
+
         </div>
 
-        <button id="exportBtn"
-                class="btn secondary" type="button">
-          پشتیبان‌گیری
-        </button>
+        <div class="membership-actions">
+
+          <span
+            id="membershipState"
+            class="status-pill"
+            aria-live="polite"
+          >
+            عضویت پایه
+          </span>
+
+          <button
+            id="demoMembershipBtn"
+            class="btn secondary"
+            type="button"
+          >
+            آزمایش عضویت تجاری
+          </button>
+
+        </div>
+
       </div>
 
-      <div id="myListings" class="my-listings">
-        <div class="empty">
-          هنوز آگهی‌ای ثبت نشده است.
+      <!-- MY LISTINGS -->
+      <div class="panel">
+
+        <div class="section-head compact">
+
+          <div>
+            <h3>آگهی‌های من</h3>
+            <p>مشاهده و مدیریت آگهی‌های ثبت‌شده</p>
+          </div>
+
+          <div class="panel-actions">
+
+            <button
+              id="exportBtn"
+              class="btn secondary"
+              type="button"
+            >
+              پشتیبان‌گیری
+            </button>
+
+            <button
+              id="importBtn"
+              class="btn secondary"
+              type="button"
+            >
+              بازیابی اطلاعات
+            </button>
+
+            <input
+              id="importFile"
+              name="importFile"
+              type="file"
+              accept=".json,application/json"
+              hidden
+              aria-label="انتخاب فایل پشتیبان حجره"
+            >
+
+          </div>
+
         </div>
+
+        <div
+          id="myListings"
+          class="my-listings"
+          aria-busy="false"
+        >
+
+          <div class="empty">
+            <span class="empty-icon" aria-hidden="true">◇</span>
+            <p>هنوز آگهی‌ای ثبت نشده است.</p>
+          </div>
+
+        </div>
+
+        <div
+          id="myListingsStatus"
+          class="sr-only"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></div>
+
       </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section
+      class="section shell about"
+      id="about"
+      aria-labelledby="aboutTitle"
+    >
+
+      <span class="eyebrow">
+        چشم‌انداز حجره
+      </span>
+
+      <h2 id="aboutTitle">
+        حجره؛ محصولی از جهان ناب
+      </h2>
+
+      <p>
+        حجره با یک بازار آزمایشی آغاز می‌شود؛
+        اما چشم‌انداز آن فراتر از معرفی چند محصول و خدمت است.
+        هدف، ساخت شبکه‌ای برای اتصال انسان‌ها،
+        کسب‌وکارها، نیازها، توانایی‌ها و فرصت‌های اقتصادی
+        در سراسر جهان است.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <b>حُجره</b>
+
+    <span>محصولی از جهان ناب</span>
+
+    <small>
+      بازار بزرگ فرصت‌های کسب‌وکار
+    </small>
+
+  </footer>
+
+  <!-- TOAST -->
+  <div
+    id="toast"
+    class="toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+  <!-- NOSCRIPT -->
+  <noscript>
+    <div class="noscript-panel">
+      <b>JavaScript غیرفعال است</b>
+      <p>
+        برای استفاده از بازار حجره،
+        لطفاً JavaScript را در مرورگر خود فعال کنید.
+      </p>
     </div>
-
-  </section>
-
-  <section class="section shell about" id="about">
-    <span class="eyebrow">چشم‌انداز حجره</span>
-
-    <h2>حجره؛ محصولی از جهان ناب</h2>
-
-    <p>
-      امروز با یک بازار آزمایشی آغاز می‌کنیم.
-      هدف آینده، ایجاد شبکه‌ای برای اتصال
-      انسان‌ها، کسب‌وکارها، نیازها،
-      توانایی‌ها و فرصت‌های اقتصادی در سراسر جهان است.
-    </p>
-  </section>
-
-</main>
-
-<footer class="footer">
-  <b>حُجره</b>
-  <span>محصولی از جهان ناب</span>
-  <small>بازار بزرگ فرصت‌های کسب‌وکار</small>
-</footer>
-
-<div id="toast" class="toast"
-     role="status" aria-live="polite"></div>
+  </noscript>
 
 </body>
 </html>
